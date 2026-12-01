@@ -29,7 +29,7 @@ function ps(s){S=s;P=0;let t=cp();if(P<S.length)throw 0;return t}
 let AT,FL;
 function cv(c,r){let x=AT[r*32+c];if(!x)return null;if(!x.f)return x.v;if(x.cy)return C;if(x.v===undefined)x.v=ev(x.a)??0;return x.v}
 const rc=n=>n[0]==1?[n[1],n[2],n[1],n[2]]:n[0]==2?n.slice(1):null;
-function cl(q){let o=[];for(let r=q[1];r<=q[3];r++)for(let c=q[0];c<=q[2];c++)o.push(cv(c,r));return o}
+function cl(q){let o=[];for(let r=q[1],c;r<=q[3];r++)for(c=q[0];c<=q[2];c++)o.push(cv(c,r));return o}
 const wh=v=>ER(v)?v:Math.trunc(v);
 const wi=a=>wh(tn(ev(a)));
 function nb(a){let o=[];for(let n of a){let q=rc(n);if(q){for(let v of cl(q)){if(ER(v))return v;if(v===+v)o.push(v)}}else{let v=tn(ev(n));if(ER(v))return v;o.push(v)}}return o}
@@ -65,7 +65,7 @@ case 4:{let v=ev(n[2]);if(n[1]=="+")return v;let x=tn(v);return ER(x)?x:x==0?0:-
 case 5:{let x=tn(ev(n[1]));return ER(x)?x:x/100}
 case 6:{let f=FN[n[1]];return typeof f=="function"?f(n[2]):N}
 case 7:return bi(n[1],ev(n[2]),ev(n[3]))}}
-function cnst(s){if(s[0]=="'")return s.slice(1);if(s=="TRUE")return true;if(s=="FALSE")return false;if(/^-?\d+(\.\d+)?$/.test(s))return+s;return s}
+function cnst(s){if(s[0]=="'")return s.slice(1);if(s=="TRUE"||s=="FALSE")return s=="TRUE";if(/^-?\d+(\.\d+)?$/.test(s))return+s;return s}
 function fv(v){if(ER(v))return v.e;if(v===!!v)return v?"TRUE":"FALSE";if(v===v+"")return JSON.stringify(v);return String(v==0?0:v)}
 for(let id of D(I)){try{
 let tx=R(I+"/"+id+"/workbook.txt","utf8");AT={};FL=[];
